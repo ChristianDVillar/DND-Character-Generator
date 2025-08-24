@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Personajes D&D 5e</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v={{ range(1, 1000) | random }}">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🏰 Generador de Personajes D&D 5e</h1>
+            <p class="subtitle">Crea tu héroe épico con todas las opciones disponibles</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Formulario de Creación de Personaje -->
+            <section class="character-form">
+                <h2>Información Básica</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="characterName">Nombre del Personaje:</label>
+                        <input type="text" id="characterName" placeholder="Ej: Aragorn">
+                    </div>
+                    <div class="form-group">
+                        <label for="playerName">Nombre del Jugador:</label>
+                        <input type="text" id="playerName" placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label for="background">Trasfondo:</label>
+                        <select id="background">
+                            <option value="">Selecciona un trasfondo</option>
+                            <option value="acolito">Acolito</option>
+                            <option value="artesano">Artesano</option>
+                            <option value="artista">Artista</option>
+                            <option value="charlatán">Charlatán</option>
+                            <option value="criminal">Criminal</option>
+                            <option value="erudito">Erudito</option>
+                            <option value="forastero">Forastero</option>
+                            <option value="héroe">Héroe</option>
+                            <option value="marinero">Marinero</option>
+                            <option value="noble">Noble</option>
+                            <option value="sabio">Sabio</option>
+                            <option value="soldado">Soldado</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="alignment">Alineamiento:</label>
+                        <select id="alignment">
+                            <option value="">Selecciona alineamiento</option>
+                            <option value="legal-bueno">Legal Bueno</option>
+                            <option value="neutral-bueno">Neutral Bueno</option>
+                            <option value="caótico-bueno">Caótico Bueno</option>
+                            <option value="legal-neutral">Legal Neutral</option>
+                            <option value="neutral">Neutral</option>
+                            <option value="caótico-neutral">Caótico Neutral</option>
+                            <option value="legal-maligno">Legal Maligno</option>
+                            <option value="neutral-maligno">Neutral Maligno</option>
+                            <option value="caótico-maligno">Caótico Maligno</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Selección de Raza -->
+                <h2>Raza</h2>
+                <div class="race-selection">
+                    <div class="form-group">
+                        <label for="raceFilter">Filtrar por Fuente:</label>
+                        <select id="raceFilter" onchange="filterRacesBySource()">
+                            <option value="">Todas las fuentes</option>
+                            <option value="PHB">Player's Handbook (9 razas)</option>
+                            <option value="EEPC">Elemental Evil (3 razas)</option>
+                            <option value="VGM">Volo's Guide (11 razas)</option>
+                            <option value="MTF">Mordenkainen's Tome (4 razas)</option>
+                            <option value="GGR">Guildmaster's Guide (5 razas)</option>
+                            <option value="ERLW">Eberron (4 razas)</option>
+                            <option value="MOT">Mythic Odysseys (2 razas)</option>
+                            <option value="VRGR">Van Richten's Guide (3 razas)</option>
+                            <option value="FTD">Fizban's Treasury (1 raza)</option>
+                            <option value="SAS">Spelljammer (6 razas)</option>
+                            <option value="BPG">Bigby Presents (6 razas)</option>
+                            <option value="PAM">Planescape (2 razas)</option>
+                        </select>
+                        <small id="raceCount" class="race-count"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="race">Raza Principal:</label>
+                        <select id="race" onchange="updateSubraceOptions()">
+                            <option value="">Selecciona una raza</option>
+                        </select>
+                        <small id="raceSource" class="race-source"></small>
+                    </div>
+                    <div class="form-group" id="subraceGroup" style="display: none;">
+                        <label for="subrace">Subraza:</label>
+                        <select id="subrace" onchange="updateSubraceSource()">
+                            <option value="">Selecciona una subraza</option>
+                        </select>
+                        <small id="subraceSource" class="race-source"></small>
+                    </div>
+                </div>
+
+                <!-- Selección de Clases -->
+                <h2>Clases</h2>
+                <div class="class-selection">
+                    <div id="classesContainer">
+                        <div class="class-entry">
+                            <div class="form-group">
+                                <label>Clase:</label>
+                                <select class="class-select" onchange="updateSubclassOptions(this)">
+                                    <option value="">Selecciona una clase</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Nivel:</label>
+                                <input type="number" class="level-input" min="1" max="20" value="1">
+                            </div>
+                            <div class="form-group subclass-group" style="display: none;">
+                                <label>Subclase:</label>
+                                <select class="subclass-select">
+                                    <option value="">Selecciona una subclase</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary" onclick="addClass()">+ Agregar Clase</button>
+                </div>
+
+                <!-- Atributos -->
+                <div class="form-group">
+                    <h3>Atributos</h3>
+                    <div class="attributes-grid">
+                        <div class="attribute">
+                            <label for="str">Fuerza</label>
+                            <input type="number" id="str" min="1" max="20" value="10" onchange="updateAttributeModifiers()">
+                            <span class="modifier" id="strMod">+0</span>
+                        </div>
+                        <div class="attribute">
+                            <label for="dex">Destreza</label>
+                            <input type="number" id="dex" min="1" max="20" value="10" onchange="updateAttributeModifiers()">
+                            <span class="modifier" id="dexMod">+0</span>
+                        </div>
+                        <div class="attribute">
+                            <label for="con">Constitución</label>
+                            <input type="number" id="con" min="1" max="20" value="10" onchange="updateAttributeModifiers()">
+                            <span class="modifier" id="conMod">+0</span>
+                        </div>
+                        <div class="attribute">
+                            <label for="int">Inteligencia</label>
+                            <input type="number" id="int" min="1" max="20" value="10" onchange="updateAttributeModifiers()">
+                            <span class="modifier" id="intMod">+0</span>
+                        </div>
+                        <div class="attribute">
+                            <label for="wis">Sabiduría</label>
+                            <input type="number" id="wis" min="1" max="20" value="10" onchange="updateAttributeModifiers()">
+                            <span class="modifier" id="wisMod">+0</span>
+                        </div>
+                        <div class="attribute">
+                            <label for="cha">Carisma</label>
+                            <input type="number" id="cha" min="1" max="20" value="10" onchange="updateAttributeModifiers()">
+                            <span class="modifier" id="chaMod">+0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Características de Combate -->
+                <div class="form-group">
+                    <h3>Características de Combate</h3>
+                    <div class="combat-stats">
+                        <div class="combat-stat">
+                            <label for="inspiration">Inspiración</label>
+                            <input type="checkbox" id="inspiration">
+                        </div>
+                        <div class="combat-stat">
+                            <label for="proficiencyBonus">Bonus de Proficiencia</label>
+                            <span id="proficiencyBonus">+2</span>
+                        </div>
+                        <div class="combat-stat">
+                            <label for="passivePerception">Percepción Pasiva</label>
+                            <span id="passivePerception">10</span>
+                        </div>
+                        <div class="combat-stat">
+                            <label for="initiative">Iniciativa</label>
+                            <span id="initiative">+0</span>
+                        </div>
+                        <div class="combat-stat">
+                            <label for="armorClass">Clase de Armadura</label>
+                            <span id="armorClass">10</span>
+                        </div>
+                        <div class="combat-stat">
+                            <label for="hitPoints">Puntos de Golpe</label>
+                            <span id="hitPoints">8</span>
+                        </div>
+                        <div class="combat-stat">
+                            <label for="hitDice">Dados de Golpe</label>
+                            <span id="hitDice">1d8</span>
+                        </div>
+                        <div class="combat-stat">
+                            <label for="speed">Velocidad</label>
+                            <span id="speed">30 pies</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Equipamiento -->
+                <h2>Equipamiento</h2>
+                <div class="equipment-section">
+                    <div class="equipment-categories">
+                        <div class="equipment-category">
+                            <h3>Armas</h3>
+                            <div id="weaponsList" class="equipment-list"></div>
+                            <button type="button" class="btn btn-small" onclick="addEquipment('weapon')">+ Agregar Arma</button>
+                        </div>
+                        <div class="equipment-category">
+                            <h3>Armadura</h3>
+                            <div id="armorList" class="equipment-list"></div>
+                            <button type="button" class="btn btn-small" onclick="addEquipment('armor')">+ Agregar Armadura</button>
+                        </div>
+                        <div class="equipment-category">
+                            <h3>Objetos</h3>
+                            <div id="itemsList" class="equipment-list"></div>
+                            <button type="button" class="btn btn-small" onclick="addEquipment('item')">+ Agregar Objeto</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Equipamiento Homebrew -->
+                    <div class="homebrew-section">
+                        <h3>Equipamiento Homebrew</h3>
+                        <div class="form-group">
+                            <label for="homebrewName">Nombre:</label>
+                            <input type="text" id="homebrewName" placeholder="Nombre del objeto homebrew">
+                        </div>
+                        <div class="form-group">
+                            <label for="homebrewType">Tipo:</label>
+                            <select id="homebrewType">
+                                <option value="weapon">Arma</option>
+                                <option value="armor">Armadura</option>
+                                <option value="item">Objeto</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="homebrewDescription">Descripción:</label>
+                            <textarea id="homebrewDescription" placeholder="Descripción del objeto homebrew"></textarea>
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="addHomebrewEquipment()">Agregar Homebrew</button>
+                    </div>
+                </div>
+
+                <!-- Sección de Hechizos -->
+                <h2>Hechizos</h2>
+                <div class="spell-section">
+                    <div class="spell-controls">
+                        <button type="button" class="btn btn-primary" id="addSpell">
+                            📚 Seleccionar Hechizos
+                        </button>
+                        <div class="spell-info">
+                            <p><strong>Nota:</strong> Los hechizos disponibles dependen de tu raza, clase y nivel. Pasa el mouse sobre un hechizo para ver su descripción completa.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="character-spells">
+                        <h3>Hechizos Seleccionados</h3>
+                        <div id="characterSpellList" class="spell-list">
+                            <p>No tienes hechizos seleccionados.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-primary" onclick="generateCharacter()">Generar Personaje</button>
+                    <button type="button" class="btn btn-secondary" onclick="saveCharacter()">Guardar Personaje</button>
+                    <button type="button" class="btn btn-secondary" onclick="loadCharacter()">Cargar Personaje</button>
+                    <button type="button" class="btn btn-secondary" onclick="listCharacters()">Listar Personajes</button>
+                                        <button type="button" class="btn btn-secondary" onclick="exportCharacter()">Exportar JSON</button>
+                    <button type="button" class="btn btn-primary" onclick="exportToPDF()">📄 Exportar PDF</button>
+                </div>
+            </section>
+
+            <!-- Vista Previa del Personaje -->
+            <section class="character-preview" id="characterPreview" style="display: none;">
+                <h2>Vista Previa del Personaje</h2>
+                <div id="characterSheet"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para Equipamiento -->
+    <div id="equipmentModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Seleccionar Equipamiento</h3>
+            <div class="equipment-search">
+                <input type="text" id="equipmentSearch" placeholder="Buscar equipamiento...">
+            </div>
+            <div id="equipmentOptions" class="equipment-options"></div>
+        </div>
+    </div>
+
+    <!-- Modal para Hechizos -->
+    <div id="spellModal" class="modal" style="display: none;">
+        <div class="modal-content">
+                            <span class="close" id="closeSpellModal">&times;</span>
+            <h3>📚 Seleccionar Hechizos</h3>
+            <div class="spell-info-modal">
+                <p><strong>Hechizos Disponibles:</strong> Los hechizos mostrados dependen de tu raza, clase y nivel. Pasa el mouse sobre un hechizo para ver su descripción completa.</p>
+            </div>
+            <div id="spellSection" class="spell-section-modal">
+                <!-- Los hechizos se cargarán dinámicamente aquí -->
+            </div>
+        </div>
+    </div>
+
+                <!-- Scripts -->
+                <script src="{{ url_for('static', filename='data.js') }}"></script>
+                <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+                <script src="{{ url_for('static', filename='js/modules/Utils.js') }}"></script>
+                <script src="{{ url_for('static', filename='js/modules/Character.js') }}"></script>
+                <script src="{{ url_for('static', filename='js/modules/CombatCalculator.js') }}"></script>
+                <script src="{{ url_for('static', filename='js/modules/PDFExporter.js') }}"></script>
+                <script src="{{ url_for('static', filename='js/modules/SpellManager.js') }}"></script>
+                <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+                <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+                <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+{
+  "char_1_1756075756": {
+    "id": "char_1_1756075756",
+    "name": "Aran",
+    "playerName": "Christian",
+    "background": "criminal",
+    "alignment": "neutral",
+    "race": "elfo",
+    "subrace": "alto-elfo",
+    "classes": [
+      {
+        "name": "pícaro",
+        "level": 6,
+        "subclass": "assassin"
+      }
+    ],
+    "attributes": {
+      "str": 10,
+      "dex": 10,
+      "con": 10,
+      "int": 10,
+      "wis": 10,
+      "cha": 10
+    },
+    "equipment": {
+      "weapons": [],
+      "armor": [],
+      "items": []
+    },
+    "homebrewEquipment": [],
+    "spells": [],
+    "created": "2025-08-25T00:49:16.839631",
+    "updated": "2025-08-25T00:49:16.839631"
+  },
+  "char_2_1756075982": {
+    "id": "char_2_1756075982",
+    "name": "Aran ShadowStriker",
+    "playerName": "Christian",
+    "background": "artista",
+    "alignment": "caótico-bueno",
+    "race": "elfo",
+    "subrace": "alto-elfo",
+    "classes": [
+      {
+        "name": "pícaro",
+        "level": 1,
+        "subclass": "assassin"
+      }
+    ],
+    "attributes": {
+      "str": 10,
+      "dex": 10,
+      "con": 10,
+      "int": 10,
+      "wis": 10,
+      "cha": 10
+    },
+    "equipment": {
+      "weapons": [],
+      "armor": [],
+      "items": []
+    },
+    "homebrewEquipment": [],
+    "spells": [],
+    "created": "2025-08-25T00:53:02.997602",
+    "updated": "2025-08-25T00:53:02.997602"
+  },
+  "char_3_1756076755": {
+    "id": "char_3_1756076755",
+    "name": "Aran",
+    "playerName": "",
+    "background": "artista",
+    "alignment": "legal-maligno",
+    "race": "elfo",
+    "subrace": "alto-elfo",
+    "classes": [
+      {
+        "name": "pícaro",
+        "level": 6,
+        "subclass": "assassin"
+      }
+    ],
+    "attributes": {
+      "str": 10,
+      "dex": 10,
+      "con": 10,
+      "int": 10,
+      "wis": 10,
+      "cha": 10
+    },
+    "equipment": {
+      "weapons": [
+        {
+          "name": "Daga",
+          "type": "weapon",
+          "category": "weapons",
+          "damage": "1d4",
+          "damageType": "Perforante",
+          "properties": [
+            "Ligera",
+            "Finesse",
+            "Arrojadiza (20/60)"
+          ]
+        },
+        {
+          "name": "Ballesta",
+          "type": "weapon",
+          "category": "weapons",
+          "damage": "1d10",
+          "damageType": "Perforante",
+          "properties": [
+            "A Distancia",
+            "Pesado",
+            "Dos Manos",
+            "Recarga"
+          ]
+        }
+      ],
+      "armor": [],
+      "items": [],
+      "armors": [
+        {
+          "name": "Armadura de Cuero",
+          "type": "armor",
+          "category": "Ligera",
+          "armorClass": 11,
+          "properties": [
+            "Sin desventaja en sigilo"
+          ]
+        }
+      ]
+    },
+    "homebrewEquipment": [
+      {
+        "name": "Anillo De Salvamento",
+        "type": "item",
+        "description": "Bag",
+        "category": "Homebrew"
+      }
+    ],
+    "spells": [],
+    "inspiration": false,
+    "created": "2025-08-25T01:05:55.785390",
+    "updated": "2025-08-25T01:05:55.785390"
+  }
+}

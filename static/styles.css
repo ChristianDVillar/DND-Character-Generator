@@ -1,0 +1,1216 @@
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #e8e8e8;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.title {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffd700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #b8b8b8;
+    font-weight: 300;
+}
+
+/* Contenido principal */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+@media (max-width: 1200px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Formulario */
+.character-form {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.character-form h2 {
+    font-family: 'Cinzel', serif;
+    color: #ffd700;
+    margin: 30px 0 20px 0;
+    font-size: 1.8rem;
+    border-bottom: 2px solid #ffd700;
+    padding-bottom: 10px;
+}
+
+.character-form h2:first-child {
+    margin-top: 0;
+}
+
+/* Grid de formulario */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Grupos de formulario */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #ffd700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ESTILOS ESPECÍFICOS PARA TODOS LOS SELECT */
+select {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 8px !important;
+    padding: 12px 15px !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+    cursor: pointer !important;
+}
+
+select:focus {
+    outline: none !important;
+    border-color: #ffd700 !important;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3) !important;
+}
+
+select:hover {
+    border-color: rgba(255, 215, 0, 0.5) !important;
+}
+
+select option {
+    background: #000000 !important;
+    color: #ffffff !important;
+    padding: 8px !important;
+}
+
+/* Estilos para inputs y textareas */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e8e8e8;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #ffd700;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Selección de raza */
+.race-selection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.race-selection .form-group:first-child {
+    grid-column: 1 / -1;
+}
+
+.race-source {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    color: #ffd700;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.race-count {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    color: #4CAF50;
+    font-weight: 500;
+}
+
+/* Selección de clases */
+.class-selection {
+    margin-bottom: 30px;
+}
+
+.class-entry {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 15px;
+    align-items: end;
+}
+
+@media (max-width: 768px) {
+    .class-entry {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+.subclass-group {
+    grid-column: 1 / -1;
+}
+
+/* Atributos */
+.attributes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.attribute {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.attribute:hover {
+    border-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+}
+
+.attribute label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffd700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.attribute input {
+    width: 60px;
+    height: 40px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: #000000;
+    color: #ffffff;
+    border: 2px solid rgba(255, 215, 0, 0.5);
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.attribute input:focus {
+    outline: none;
+    border-color: #ffd700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.modifier {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+/* Características de Combate */
+.combat-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.combat-stat {
+    text-align: center;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(255, 107, 53, 0.3);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.combat-stat:hover {
+    border-color: #ff6b35;
+    box-shadow: 0 0 15px rgba(255, 107, 53, 0.2);
+}
+
+.combat-stat label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ff6b35;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.combat-stat span {
+    display: block;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.combat-stat input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #ff6b35;
+    cursor: pointer;
+}
+
+/* Responsive para características de combate */
+@media (max-width: 768px) {
+    .combat-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .combat-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Equipamiento */
+.equipment-section {
+    margin-bottom: 30px;
+}
+
+.equipment-categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .equipment-categories {
+        grid-template-columns: 1fr;
+    }
+}
+
+.equipment-category {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.equipment-category h3 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.equipment-list {
+    min-height: 100px;
+    margin-bottom: 15px;
+}
+
+.equipment-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.equipment-item .remove-btn {
+    background: #ff4757;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.equipment-item .remove-btn:hover {
+    background: #ff3742;
+}
+
+/* Sección Homebrew */
+.homebrew-section {
+    background: rgba(255, 215, 0, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    margin-top: 20px;
+}
+
+.homebrew-section h3 {
+    color: #ffd700;
+    margin-bottom: 15px;
+}
+
+/* Botones */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #1a1a2e;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e8e8e8;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* Vista previa del personaje */
+.character-preview {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.character-preview h2 {
+    color: #ffd700;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Modal - ESTILOS ESPECÍFICOS Y FORZADOS */
+#equipmentModal.modal {
+    position: fixed !important;
+    z-index: 1000 !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-color: rgba(0, 0, 0, 0.8) !important;
+    backdrop-filter: blur(5px) !important;
+    display: none !important;
+}
+
+#equipmentModal.modal.show {
+    display: block !important;
+}
+
+#equipmentModal .modal-content {
+    background: #000000 !important;
+    margin: 5% auto !important;
+    padding: 30px !important;
+    border-radius: 15px !important;
+    width: 80% !important;
+    max-width: 800px !important;
+    max-height: 80vh !important;
+    overflow-y: auto !important;
+    border: 3px solid #00ffff !important;
+    position: relative !important;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.6) !important;
+    color: #ffffff !important;
+}
+
+#equipmentModal .modal-content * {
+    color: inherit !important;
+}
+
+#equipmentModal .modal-content h3 {
+    color: #00ffff !important;
+    font-size: 1.5rem !important;
+    margin-bottom: 20px !important;
+    text-align: center !important;
+    font-weight: 700 !important;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8) !important;
+}
+
+#equipmentModal .close {
+    color: #ff1493 !important;
+    float: right !important;
+    font-size: 28px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    position: absolute !important;
+    right: 20px !important;
+    top: 15px !important;
+    text-shadow: 0 0 8px rgba(255, 20, 147, 0.6) !important;
+}
+
+#equipmentModal .close:hover {
+    color: #00ffff !important;
+    transform: scale(1.1) !important;
+    transition: all 0.3s ease !important;
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.8) !important;
+}
+
+#equipmentModal .equipment-search {
+    margin-bottom: 20px !important;
+}
+
+#equipmentModal .equipment-search input {
+    width: 100% !important;
+    padding: 12px !important;
+    border: 2px solid #00ff88 !important;
+    border-radius: 8px !important;
+    background: #000000 !important;
+    color: #00ff88 !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    text-shadow: 0 0 5px rgba(0, 255, 136, 0.6) !important;
+}
+
+#equipmentModal .equipment-search input::placeholder {
+    color: #00ff88 !important;
+    opacity: 0.8 !important;
+    font-weight: 500 !important;
+}
+
+#equipmentModal .equipment-options {
+    display: grid !important;
+    gap: 10px !important;
+}
+
+#equipmentModal .equipment-option {
+    background: #000000 !important;
+    padding: 15px !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    transition: all 0.3s ease !important;
+    color: inherit !important;
+}
+
+#equipmentModal .equipment-option * {
+    color: inherit !important;
+}
+
+#equipmentModal .equipment-option:hover {
+    background: #000000 !important;
+    border-color: #00ffff !important;
+    transform: translateY(-3px) scale(1.02) !important;
+    box-shadow: 0 6px 20px rgba(0, 255, 255, 0.4) !important;
+}
+
+#equipmentModal .equipment-option h4 {
+    color: #ff6b35 !important;
+    margin-bottom: 5px !important;
+    font-weight: 700 !important;
+    text-shadow: 0 0 8px rgba(255, 107, 53, 0.5) !important;
+}
+
+#equipmentModal .equipment-option p {
+    color: #ff1493 !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    text-shadow: 0 0 5px rgba(255, 20, 147, 0.6) !important;
+}
+
+/* Estilos generales del modal para compatibilidad */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    display: none;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-content {
+    background: #000000 !important;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow-y: auto;
+    border: 3px solid #00ffff;
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+    color: #ffffff !important;
+}
+
+.modal-content * {
+    color: inherit !important;
+}
+
+.modal-content h3 {
+    color: #00ffff !important;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+}
+
+.close {
+    color: #ff1493;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    text-shadow: 0 0 8px rgba(255, 20, 147, 0.6);
+}
+
+.close:hover {
+    color: #00ffff;
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.8);
+}
+
+.equipment-search {
+    margin-bottom: 20px;
+}
+
+.equipment-search input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #00ff88;
+    border-radius: 8px;
+    background: #000000 !important;
+    color: #00ff88 !important;
+    font-size: 1rem;
+    font-weight: 600;
+    text-shadow: 0 0 5px rgba(0, 255, 136, 0.6);
+}
+
+.equipment-search input::placeholder {
+    color: #00ff88;
+    opacity: 0.8;
+    font-weight: 500;
+}
+
+.equipment-options {
+    display: grid;
+    gap: 10px;
+}
+
+.equipment-option {
+    background: #000000 !important;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    color: inherit !important;
+}
+
+.equipment-option * {
+    color: inherit !important;
+}
+
+.equipment-option:hover {
+    background: #000000 !important;
+    border-color: #00ffff;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(0, 255, 255, 0.4);
+}
+
+.equipment-option h4 {
+    color: #ff6b35;
+    margin-bottom: 5px;
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(255, 107, 53, 0.5);
+}
+
+.equipment-option p {
+    color: #ff1493 !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-shadow: 0 0 5px rgba(255, 20, 147, 0.6);
+}
+
+/* ===== ESTILOS PARA HECHIZOS ===== */
+.spell-section {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 30px;
+}
+
+.spell-controls {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.spell-info {
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.spell-info p {
+    color: #ffd700;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.character-spells h3 {
+    color: #ffd700;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 1.4rem;
+}
+
+.spell-list {
+    min-height: 100px;
+}
+
+.character-class-spells {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.character-class-spells h4 {
+    color: #00ffff;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    text-align: center;
+    border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+    padding-bottom: 8px;
+}
+
+.character-spell-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.character-spell-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(0, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.character-spell-item .spell-name {
+    color: #ffffff;
+    font-weight: 600;
+    flex: 2;
+}
+
+.character-spell-item .spell-level {
+    color: #ff6b35;
+    font-weight: 500;
+    margin: 0 15px;
+    background: rgba(255, 107, 53, 0.2);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 107, 53, 0.3);
+}
+
+.character-spell-item .spell-school {
+    color: #00ff88;
+    font-weight: 500;
+    margin: 0 15px;
+    background: rgba(0, 255, 136, 0.2);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+/* Estilos del modal de hechizos */
+.spell-info-modal {
+    background: rgba(0, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.spell-info-modal p {
+    color: #00ffff;
+    margin: 0;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.spell-section-modal {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.class-spells {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.class-spells h3 {
+    color: #ffd700;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 1.3rem;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+    padding-bottom: 10px;
+}
+
+.spell-level {
+    margin-bottom: 20px;
+}
+
+.spell-level h4 {
+    color: #00ffff;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    background: rgba(0, 255, 255, 0.1);
+    padding: 8px 15px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.spell-list {
+    display: grid;
+    gap: 10px;
+}
+
+.spell-item {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.spell-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(0, 255, 255, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+}
+
+.spell-item .spell-name {
+    color: #ffffff;
+    font-weight: 600;
+    flex: 2;
+}
+
+.spell-item .spell-school {
+    color: #00ff88;
+    font-weight: 500;
+    margin: 0 15px;
+    background: rgba(0, 255, 136, 0.2);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+/* Mensaje de no se encontraron resultados */
+.no-results {
+    color: #ff6b35;
+    text-align: center;
+    font-style: italic;
+    padding: 20px;
+    background: rgba(255, 107, 53, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 107, 53, 0.3);
+}
+
+/* Tooltips personalizados para hechizos */
+.spell-item[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    background: rgba(0, 0, 0, 0.95);
+    color: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    white-space: pre-line;
+    max-width: 400px;
+    z-index: 10000;
+    pointer-events: none;
+    transform: translateY(-10px);
+}
+
+/* Hoja de personaje */
+.character-sheet {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.character-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #ffd700;
+}
+
+.character-name {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+.character-details {
+    color: #b8b8b8;
+    font-size: 1.1rem;
+}
+
+.character-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-section {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-section h3 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-label {
+    font-weight: 500;
+    color: #e8e8e8;
+}
+
+.stat-value {
+    color: #ffd700;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .character-form {
+        padding: 20px;
+    }
+    
+    .attributes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .equipment-categories {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .spell-item {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .character-spell-item {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ffd700;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ffed4e;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.character-form,
+.character-preview,
+.spell-section {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Estados de hover y focus mejorados */
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.form-group input:hover,
+.form-group textarea:hover {
+    border-color: rgba(255, 215, 0, 0.5);
+}
+
+/* Efectos de brillo */
+.attribute-group:hover {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+.equipment-category:hover {
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+    transition: all 0.3s ease;
+}
+
+.spell-section:hover {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
+    transform: translateY(-1px);
+    transition: all 0.3s ease;
+}
+
+/* ===== ESTILOS ESPECÍFICOS PARA EL MODAL DE HECHIZOS ===== */
+.spell-section-modal {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.spell-class-header {
+    color: #ffd700;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 15px 0 10px 0;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    border-left: 3px solid #00ffff;
+}
+
+.spell-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin: 5px 0;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.spell-option:hover {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: #00ffff;
+    transform: translateX(5px);
+}
+
+.spell-name {
+    font-weight: 600;
+    color: #ffffff;
+    flex: 1;
+}
+
+.spell-level {
+    color: #ffd700;
+    font-size: 0.9rem;
+    margin: 0 15px;
+}
+
+.spell-class {
+    color: #00ffff;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+.character-spell {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    margin: 5px 0;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+}
+
+.remove-spell-btn {
+    background: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    margin-left: 10px;
+}
+
+.remove-spell-btn:hover {
+    background: #cc0000;
+}
+
+.no-spells {
+    color: #888;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+}

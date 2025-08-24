@@ -1,174 +1,201 @@
-# 🏰 Generador de Personajes D&D 5e
+# 🧙‍♂️ Generador de Personajes D&D 5e
 
-Una aplicación web completa para crear y gestionar personajes de Dungeons & Dragons 5ª Edición, con soporte para multiclass, equipamiento personalizado y contenido homebrew.
+## 📖 Descripción
+
+Un generador completo de personajes para Dungeons & Dragons 5ª Edición, desarrollado con **Python Flask** (backend) y **JavaScript ES6+** (frontend). Permite crear personajes con todas las razas, clases y subclases oficiales, incluyendo sistema de hechizos, equipamiento y exportación a PDF.
 
 ## ✨ Características Principales
 
-### 🎭 Creación de Personajes
-- **Razas Completas**: Todas las razas oficiales de D&D 5e con sus subrazas
-- **Clases y Subclases**: Sistema completo de clases con todas las opciones disponibles
-- **Multiclass**: Soporte completo para personajes con múltiples clases
-- **Atributos**: Sistema de atributos con cálculo automático de modificadores
-- **Trasfondos**: Todos los trasfondos oficiales incluidos
+### 🎭 **Sistema de Personajes**
+- **Razas Completas**: Todas las razas oficiales de D&D 5e + expansiones
+- **Clases y Subclases**: Sistema completo con multiclassing
+- **Atributos Dinámicos**: Cálculo automático de modificadores y estadísticas
+- **Sistema de Niveles**: Soporte para niveles 1-20
 
-### ⚔️ Sistema de Equipamiento
-- **Armas**: Catálogo completo de armas con propiedades y daño
-- **Armaduras**: Diferentes tipos de armadura con cálculo automático de CA
-- **Objetos**: Equipamiento variado para aventuras
-- **Homebrew**: Sistema para agregar equipamiento personalizado
+### 🧙‍♂️ **Sistema de Hechizos**
+- **Hechizos por Clase**: Filtrado automático según clase y nivel
+- **Soporte de Subclases**: Funciona correctamente con especializaciones
+- **Tooltips Informativos**: Descripciones completas de hechizos
+- **Gestión de Hechizos**: Agregar/remover hechizos del personaje
 
-### 💾 Gestión de Personajes
-- **Guardar/Cargar**: Sistema de persistencia local para personajes
-- **Vista Previa**: Hoja de personaje completa en tiempo real
-- **Exportación**: Preparado para exportar a PDF (en desarrollo)
+### ⚔️ **Características de Combate**
+- **Cálculo Automático**: HP, CA, Iniciativa, Percepción Pasiva
+- **Bonus de Proficiencia**: Actualización automática por nivel
+- **Resistencias**: Sistema de resistencias por raza
 
-## 🚀 Instalación y Uso
+### 🛡️ **Sistema de Equipamiento**
+- **Categorías**: Armas, Armaduras, Objetos
+- **Equipamiento Homebrew**: Crear objetos personalizados
+- **Búsqueda Inteligente**: Filtrado y búsqueda de equipamiento
 
-### Requisitos
-- **Python 3.7+** instalado en tu sistema
-- Navegador web moderno (Chrome, Firefox, Safari, Edge)
-- Conexión a internet para la primera carga
+### 📄 **Exportación**
+- **PDF Profesional**: Hoja de personaje completa
+- **JSON**: Exportación de datos del personaje
+- **Vista Previa**: Generación en tiempo real
 
-### Instalación Rápida (Windows)
-1. Descarga todos los archivos del proyecto
-2. Haz doble clic en `start.bat`
-3. Espera a que se instalen las dependencias
-4. El navegador se abrirá automáticamente en `http://localhost:5000`
+## 🚀 Tecnologías Utilizadas
 
-### Instalación Manual
-1. Abre una terminal en la carpeta del proyecto
-2. Instala las dependencias: `pip install -r requirements.txt`
-3. Ejecuta el servidor: `python app.py`
-4. Abre tu navegador en `http://localhost:5000`
+### **Backend**
+- **Python 3.8+**
+- **Flask**: Servidor web y API REST
+- **Flask-CORS**: Manejo de solicitudes cross-origin
 
-### Uso Básico
-1. **Información Básica**: Completa nombre, jugador, trasfondo y alineamiento
-2. **Raza**: Selecciona raza principal y subraza (si aplica)
-3. **Clases**: Elige una o más clases con sus niveles y subclases
-4. **Atributos**: Ajusta los valores de atributos (se calculan automáticamente los modificadores)
-5. **Equipamiento**: Agrega armas, armaduras y objetos
-6. **Generar**: Haz clic en "Generar Personaje" para ver la hoja completa
+### **Frontend**
+- **HTML5**: Estructura semántica
+- **CSS3**: Diseño responsive y animaciones
+- **JavaScript ES6+**: Lógica de aplicación modular
+- **jsPDF**: Generación de PDFs en el cliente
 
-## 🎯 Funcionalidades Avanzadas
-
-### Sistema de Multiclass
-- Agrega múltiples clases con el botón "+ Agregar Clase"
-- Cada clase puede tener su propio nivel y subclase
-- El sistema calcula automáticamente el nivel total
-
-### Equipamiento Homebrew
-- Crea objetos personalizados con propiedades únicas
-- Sistema integrado para armas, armaduras y objetos homebrew
-- Marcado especial para identificar contenido personalizado
-
-### Cálculos Automáticos
-- **Modificadores de Atributos**: Se calculan automáticamente
-- **Bonificaciones de Raza**: Se aplican automáticamente a los modificadores
-- **Clase de Armadura**: Se calcula considerando armadura y modificador de destreza
-- **Puntos de Vida**: Base + modificador de constitución por clase
+### **Arquitectura**
+- **Modular**: Código organizado en módulos ES6
+- **MVC**: Separación clara de responsabilidades
+- **Responsive**: Diseño adaptable a todos los dispositivos
 
 ## 📁 Estructura del Proyecto
 
 ```
-DND/
-├── app.py             # Servidor Flask (Backend Python)
-├── requirements.txt   # Dependencias de Python
-├── start.bat         # Script de inicio para Windows
-├── templates/
-│   └── index.html    # Página principal de la aplicación
-├── styles.css         # Estilos CSS completos
-├── data.js           # Datos de D&D 5e (razas, clases, equipamiento)
-├── script.js         # Lógica principal de la aplicación (Frontend JavaScript)
-├── characters.json   # Base de datos de personajes (se crea automáticamente)
-└── README.md         # Este archivo
+DND-Character-Generator/
+├── app.py                          # Servidor Flask
+├── requirements.txt                # Dependencias Python
+├── start.bat                      # Script de inicio (Windows)
+├── characters.json                # Base de datos de personajes
+├── static/                        # Archivos estáticos
+│   ├── data.js                   # Datos de D&D 5e
+│   ├── styles.css                # Estilos CSS
+│   └── js/                       # Módulos JavaScript
+│       ├── config.js             # Configuración global
+│       ├── main.js               # Aplicación principal
+│       └── modules/              # Módulos especializados
+│           ├── Character.js      # Clase Personaje
+│           ├── CombatCalculator.js # Cálculos de combate
+│           ├── PDFExporter.js    # Exportación a PDF
+│           ├── SpellManager.js   # Gestión de hechizos
+│           └── Utils.js          # Utilidades generales
+├── templates/                     # Plantillas HTML
+│   └── index.html                # Página principal
+└── README.md                      # Documentación
 ```
 
-## 🎨 Diseño y UX
+## 🛠️ Instalación y Uso
 
-### Interfaz Moderna
-- Diseño responsivo que funciona en todos los dispositivos
-- Tema oscuro inspirado en la fantasía medieval
-- Tipografías elegantes (Cinzel para títulos, Roboto para texto)
-- Efectos visuales y animaciones suaves
+### **Requisitos Previos**
+- Python 3.8 o superior
+- Navegador web moderno
 
-### Experiencia de Usuario
-- Formulario intuitivo con validación en tiempo real
-- Modal para selección de equipamiento con búsqueda
-- Vista previa del personaje en tiempo real
-- Navegación clara y botones de acción prominentes
+### **Instalación**
 
-## 🔧 Personalización
+1. **Clonar el repositorio**
+   ```bash
+   git clone https://github.com/ChristianDVillar/DND-Character-Generator.git
+   cd DND-Character-Generator
+   ```
 
-### Agregar Nuevo Contenido
-Para agregar nuevas razas, clases o equipamiento, edita el archivo `data.js`:
+2. **Instalar dependencias**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-```javascript
-// Agregar nueva raza
-races["nueva-raza"] = {
-    name: "Nueva Raza",
-    subraces: [],
-    abilityScoreIncrease: { str: 2 },
-    traits: ["Nuevo Rasgo"]
-};
-```
+3. **Ejecutar la aplicación**
+   ```bash
+   python app.py
+   ```
+   
+   O en Windows:
+   ```bash
+   start.bat
+   ```
 
-### Modificar Estilos
-Los estilos están organizados en `styles.css` con comentarios claros para facilitar la personalización.
+4. **Abrir en el navegador**
+   ```
+   http://localhost:5000
+   ```
 
-## 🌟 Características Técnicas
+## 🎯 Uso del Sistema
 
-### Tecnologías Utilizadas
-- **Backend**: Python Flask con API REST
-- **Frontend**: HTML5, CSS3, JavaScript ES6+
-- **Base de Datos**: JSON persistente en el servidor
-- **API**: Endpoints RESTful para gestión de personajes
-- **CORS**: Soporte para desarrollo local y remoto
+### **1. Crear Personaje**
+- Seleccionar raza y subraza
+- Elegir clase(es) y subclase(s)
+- Configurar atributos
+- Seleccionar equipamiento
 
-### Compatibilidad
-- Funciona en todos los navegadores modernos
-- Diseño responsivo para móviles y tablets
-- No requiere conexión a internet después de la carga inicial
+### **2. Sistema de Hechizos**
+- Hacer clic en "📚 Seleccionar Hechizos"
+- Los hechizos se filtran automáticamente por clase y nivel
+- Hover sobre hechizos para ver descripciones
+- Agregar/remover hechizos del personaje
 
-## 🚧 Funcionalidades en Desarrollo
+### **3. Exportar Personaje**
+- Generar vista previa
+- Exportar a PDF o JSON
+- Guardar en base de datos local
 
-- **Exportación a PDF**: Integración con librerías como jsPDF
-- **Más Contenido**: Expansiones y contenido adicional
-- **Sistema de Spells**: Gestión de conjuros por clase
-- **Calculadora de Combate**: Herramientas para combate avanzado
+## 🔧 Características Técnicas
 
-## 🔌 API Endpoints
+### **Sistema de Hechizos Inteligente**
+- **Detección Automática**: Identifica clases y subclases
+- **Filtrado por Nivel**: Solo muestra hechizos disponibles
+- **Mapeo de Subclases**: Conecta subclases con clases principales
+- **Lectura del Formulario**: Obtiene datos en tiempo real
 
-La aplicación incluye una API REST completa:
+### **Arquitectura Modular**
+- **Separación de Responsabilidades**: Cada módulo tiene una función específica
+- **Reutilización de Código**: Funciones utilitarias centralizadas
+- **Mantenibilidad**: Código fácil de mantener y extender
 
-- `GET /api/characters` - Listar todos los personajes
-- `POST /api/characters` - Crear nuevo personaje
-- `GET /api/characters/<id>` - Obtener personaje específico
-- `PUT /api/characters/<id>` - Actualizar personaje
-- `DELETE /api/characters/<id>` - Eliminar personaje
-- `GET /api/characters/search?q=query` - Buscar personajes
-- `GET /api/characters/export/<id>` - Exportar personaje a JSON
-- `GET /api/stats` - Estadísticas de la aplicación
+### **Optimización de Rendimiento**
+- **Debounce**: Evita llamadas excesivas a funciones
+- **Lazy Loading**: Carga de datos bajo demanda
+- **Caché Inteligente**: Almacenamiento eficiente de datos
+
+## 🐛 Solución de Problemas
+
+### **Hechizos No Se Muestran**
+- Verificar que se haya seleccionado una clase
+- Comprobar que la clase tenga hechizos disponibles
+- Revisar la consola del navegador para logs de depuración
+
+### **Errores de Carga**
+- Verificar que Python esté instalado correctamente
+- Comprobar que las dependencias estén instaladas
+- Revisar que el puerto 5000 esté disponible
 
 ## 🤝 Contribuciones
 
-Este proyecto está abierto a contribuciones. Si quieres agregar nuevas funcionalidades o mejorar el código existente:
+Las contribuciones son bienvenidas. Para contribuir:
 
-1. Fork del proyecto
-2. Crea una rama para tu feature
-3. Commit de tus cambios
-4. Push a la rama
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
 5. Abre un Pull Request
 
-## 📄 Licencia
+## 📝 Licencia
 
-Este proyecto está bajo la Licencia MIT. Puedes usar, modificar y distribuir libremente.
+Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
+
+## 👨‍💻 Autor
+
+**Christian David Villar Colodro**
+- GitHub: [@ChristianDVillar](https://github.com/ChristianDVillar)
+- LinkedIn: [Christian David Villar Colodro](https://www.linkedin.com/in/christian-david-villar-colodro/)
+- Email: christiandvillar@gmail.com
 
 ## 🙏 Agradecimientos
 
-- Wizards of the Coast por crear D&D 5e
-- Comunidad de D&D por el feedback y sugerencias
-- Contribuidores del proyecto por sus mejoras
+- **Wizards of the Coast** por crear D&D 5e
+- **Comunidad D&D** por el feedback y sugerencias
+- **Contribuidores** que han ayudado a mejorar el proyecto
+
+## 📊 Estado del Proyecto
+
+- ✅ **Sistema de Personajes**: Completamente funcional
+- ✅ **Sistema de Hechizos**: Completamente funcional
+- ✅ **Sistema de Equipamiento**: Completamente funcional
+- ✅ **Exportación PDF**: Completamente funcional
+- ✅ **Arquitectura Modular**: Completamente funcional
+- 🔄 **Base de Datos**: En desarrollo
+- 🔄 **Autenticación**: Planificado para futuras versiones
 
 ---
 
-**¡Que tus dados siempre sean críticos! 🎲⚔️**
+**¡Disfruta creando tus personajes de D&D! 🎲⚔️**
